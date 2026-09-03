@@ -31,9 +31,9 @@ features = [
     "splent_io/splent_feature_search@v0.4.1",
     "splent_io/splent_feature_settings@v0.4.0",
     "splent_io/splent_feature_media@v0.5.2",
-    "splent_io/splent_feature_auth@v1.15.0",
-    "splent_io/splent_feature_theme@v0.12.0",
-    "splent_io/splent_feature_courses@v0.10.0",
+    "splent_io/splent_feature_auth@v1.16.0",
+    "splent_io/splent_feature_theme@v0.12.1",
+    "splent_io/splent_feature_courses@v0.12.0",
     "splent_io/splent_feature_admin@v1.5.0",
 ]
 features_dev = []
