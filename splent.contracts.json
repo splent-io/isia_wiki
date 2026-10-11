@@ -52,26 +52,6 @@
         "routes": false
       }
     },
-    "splent_feature_settings": {
-      "entry": "splent_io/splent_feature_settings@v0.4.2",
-      "extensible": {
-        "services": [
-          "SettingsService"
-        ],
-        "templates": [
-          "settings/admin/feature.html",
-          "settings/admin/index.html",
-          "settings/index.html"
-        ],
-        "models": [
-          "Setting"
-        ],
-        "hooks": [
-          "layout.authenticated_sidebar"
-        ],
-        "routes": true
-      }
-    },
     "splent_feature_media": {
       "entry": "splent_io/splent_feature_media@v0.9.1",
       "extensible": {
@@ -95,8 +75,111 @@
         "routes": true
       }
     },
+    "splent_feature_autodeploy": {
+      "entry": "splent_io/splent_feature_autodeploy@v0.1.2",
+      "extensible": {
+        "services": [
+          "AutodeployService"
+        ],
+        "templates": [
+          "autodeploy/index.html",
+          "hooks/sidebar_deployments.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": true
+      }
+    },
+    "splent_feature_courses": {
+      "entry": "splent_io/splent_feature_courses@v0.13.0",
+      "extensible": {
+        "services": [
+          "CoursesService"
+        ],
+        "templates": [
+          "courses/admin/activity.html",
+          "courses/admin/category_form.html",
+          "courses/admin/course_form.html",
+          "courses/admin/courses.html",
+          "courses/admin/files.html",
+          "courses/admin/page_form.html",
+          "courses/admin/page_history.html",
+          "courses/admin/page_revision.html",
+          "courses/admin/pages.html",
+          "courses/category.html",
+          "courses/course.html",
+          "courses/hooks/admin_sidebar.html",
+          "courses/index.html",
+          "courses/page.html"
+        ],
+        "models": [
+          "Category",
+          "Course",
+          "Page",
+          "PageAttachment",
+          "PageRevision"
+        ],
+        "hooks": [
+          "admin.bar.context",
+          "layout.authenticated_sidebar",
+          "layout.head.css",
+          "layout.scripts"
+        ],
+        "routes": true
+      }
+    },
+    "splent_feature_settings": {
+      "entry": "splent_io/splent_feature_settings@v0.4.3",
+      "extensible": {
+        "services": [
+          "SettingsService"
+        ],
+        "templates": [
+          "settings/admin/feature.html",
+          "settings/admin/index.html",
+          "settings/index.html"
+        ],
+        "models": [
+          "Setting"
+        ],
+        "hooks": [
+          "layout.authenticated_sidebar"
+        ],
+        "routes": true
+      }
+    },
+    "splent_feature_theme": {
+      "entry": "splent_io/splent_feature_theme@v0.13.3",
+      "extensible": {
+        "services": [],
+        "templates": [
+          "blocks/breadcrumb.html",
+          "blocks/hero.html",
+          "errors/404.html",
+          "errors/500.html",
+          "public_base.html",
+          "theme/admin/appearance.html",
+          "theme/admin/menus.html",
+          "theme/index.html"
+        ],
+        "models": [],
+        "hooks": [
+          "layout.authenticated_sidebar",
+          "layout.body_start",
+          "layout.footer",
+          "layout.head",
+          "layout.hero",
+          "layout.nav",
+          "layout.nav.end",
+          "layout.scripts"
+        ],
+        "routes": true
+      }
+    },
     "splent_feature_auth": {
-      "entry": "splent_io/splent_feature_auth@v1.19.3",
+      "entry": "splent_io/splent_feature_auth@v1.19.4",
       "extensible": {
         "services": [
           "AuthenticationService"
@@ -133,74 +216,8 @@
         "routes": true
       }
     },
-    "splent_feature_theme": {
-      "entry": "splent_io/splent_feature_theme@v0.13.1",
-      "extensible": {
-        "services": [],
-        "templates": [
-          "blocks/breadcrumb.html",
-          "blocks/hero.html",
-          "errors/404.html",
-          "errors/500.html",
-          "public_base.html",
-          "theme/admin/appearance.html",
-          "theme/admin/menus.html",
-          "theme/index.html"
-        ],
-        "models": [],
-        "hooks": [
-          "layout.authenticated_sidebar",
-          "layout.body_start",
-          "layout.footer",
-          "layout.head",
-          "layout.hero",
-          "layout.nav",
-          "layout.nav.end",
-          "layout.scripts"
-        ],
-        "routes": true
-      }
-    },
-    "splent_feature_courses": {
-      "entry": "splent_io/splent_feature_courses@v0.12.0",
-      "extensible": {
-        "services": [
-          "CoursesService"
-        ],
-        "templates": [
-          "courses/admin/activity.html",
-          "courses/admin/category_form.html",
-          "courses/admin/course_form.html",
-          "courses/admin/courses.html",
-          "courses/admin/files.html",
-          "courses/admin/page_form.html",
-          "courses/admin/page_history.html",
-          "courses/admin/page_revision.html",
-          "courses/admin/pages.html",
-          "courses/category.html",
-          "courses/course.html",
-          "courses/hooks/admin_sidebar.html",
-          "courses/index.html",
-          "courses/page.html"
-        ],
-        "models": [
-          "Category",
-          "Course",
-          "Page",
-          "PageAttachment",
-          "PageRevision"
-        ],
-        "hooks": [
-          "admin.bar.context",
-          "layout.authenticated_sidebar",
-          "layout.head.css",
-          "layout.scripts"
-        ],
-        "routes": false
-      }
-    },
     "splent_feature_admin": {
-      "entry": "splent_io/splent_feature_admin@v1.6.0",
+      "entry": "splent_io/splent_feature_admin@v1.6.1",
       "extensible": {
         "services": [
           "AdminService"
@@ -217,23 +234,6 @@
           "layout.authenticated_sidebar",
           "layout.body_start",
           "layout.head.css"
-        ],
-        "routes": true
-      }
-    },
-    "splent_feature_autodeploy": {
-      "entry": "splent_io/splent_feature_autodeploy@v0.1.1",
-      "extensible": {
-        "services": [
-          "AutodeployService"
-        ],
-        "templates": [
-          "autodeploy/index.html",
-          "hooks/sidebar_deployments.html"
-        ],
-        "models": [],
-        "hooks": [
-          "layout.authenticated_sidebar"
         ],
         "routes": true
       }
