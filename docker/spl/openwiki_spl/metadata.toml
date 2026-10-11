@@ -1,0 +1,10 @@
+[spl]
+name = "openwiki_spl"
+description = ""
+
+[spl.uvl]
+mirror = "uvlhub.io"
+doi = "10.5281/zenodo.23300413"
+concept_doi = ""
+version = "3"
+file = "openwiki_spl.uvl"
