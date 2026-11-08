@@ -38,7 +38,7 @@ services:
       retries: 3
       start_period: 180s
   isia_wiki_db_deploy:
-    image: mariadb:11.4
+    image: mariadb:11.4.13@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
     container_name: isia_wiki_db_deploy
     env_file:
     - .env
@@ -57,7 +57,7 @@ services:
       start_period: 10s
     restart: unless-stopped
   splent_feature_elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:8.18.4
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.18.4@sha256:e8726a9a59f5776274181bc398f799db9249f1a7f483ea684201c9832e933c57
     restart: always
     environment:
     - discovery.type=single-node
@@ -108,6 +108,7 @@ services:
       retries: 3
       start_period: 10s
     image: splent/splent_feature_autodeploy:latest
+    pull_policy: build
 volumes:
   isia_wiki_db_deploy_data: null
   isia_wiki_web_deploy_uploads: null

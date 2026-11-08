@@ -1,6 +1,7 @@
 services:
   isia_wiki_web_deploy:
     image: isia_wiki:0.1.1
+    pull_policy: build
     build:
       context: ..
       dockerfile: docker/Dockerfile.isia_wiki.prod
