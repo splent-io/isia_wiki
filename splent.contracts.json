@@ -93,7 +93,7 @@
       }
     },
     "splent_feature_courses": {
-      "entry": "splent_io/splent_feature_courses@v0.13.0",
+      "entry": "splent_io/splent_feature_courses@v0.14.0",
       "extensible": {
         "services": [
           "CoursesService"
