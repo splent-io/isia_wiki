@@ -89,3 +89,6 @@ gunicorn = ">=23,<24"
 where = [
     "src",
 ]
+
+[tool.splent.ci.services.splent_feature_elasticsearch]
+image = "elasticsearch:8.14.3"
