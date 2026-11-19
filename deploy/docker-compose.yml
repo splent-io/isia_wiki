@@ -31,8 +31,10 @@ services:
       - CMD
       - python3
       - -c
-      - import http.client as h; c = h.HTTPConnection('127.0.0.1', 5000, timeout=4);
-        c.request('GET', '/'); raise SystemExit(c.getresponse().status >= 500)
+      - "import http.client as h\ndef status(path):\n    c = h.HTTPConnection('127.0.0.1',\
+        \ 5000, timeout=4)\n    c.request('GET', path)\n    return c.getresponse().status\n\
+        ready = status('/readyz')\nok = ready == 200 if ready in (200, 503) else status('/')\
+        \ < 500\nraise SystemExit(not ok)\n"
       interval: 30s
       timeout: 5s
       retries: 3
@@ -57,7 +59,7 @@ services:
       start_period: 10s
     restart: unless-stopped
   splent_feature_elasticsearch:
-    image: docker.elastic.co/elasticsearch/elasticsearch:8.18.4@sha256:e8726a9a59f5776274181bc398f799db9249f1a7f483ea684201c9832e933c57
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.18.4
     restart: always
     environment:
     - discovery.type=single-node

@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "product": "isia_wiki",
+  "shell": {
+    "source": "src/isia_wiki/static/js/app.js",
+    "provides": {
+      "bootstrap": {
+        "kind": "lib",
+        "global": "bootstrap",
+        "version": "5.2.0",
+        "from": "src/isia_wiki/static/js/app.js"
+      },
+      "bootstrap-css": {
+        "kind": "css",
+        "version": "5.2.0",
+        "from": "src/isia_wiki/static/css/app.css"
+      },
+      "icons": {
+        "kind": "icons",
+        "set": "feather",
+        "from": "src/isia_wiki/static/js/app.js"
+      }
+    }
+  },
+  "features": {},
+  "legacy": [
+    "splent_feature_auth",
+    "splent_feature_courses",
+    "splent_feature_media",
+    "splent_feature_settings"
+  ]
+}
