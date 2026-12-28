@@ -17,9 +17,9 @@ SPLENT tooling repositories.
 
 ```bash
 mkdir splent_workspace && cd splent_workspace
-git clone https://github.com/diverso-lab/splent_framework.git
-git clone https://github.com/diverso-lab/splent_cli.git
-git clone <url-of-this-repository>
+git clone https://git.splent.io/splent-io/splent_framework.git
+git clone https://git.splent.io/splent-io/splent_cli.git
+git clone https://git.splent.io/splent-io/isia_wiki.git
 ```
 
 Those three are all you need to run the product. The variability model this
