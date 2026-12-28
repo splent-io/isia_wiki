@@ -12,9 +12,12 @@ services:
     container_name: isia_wiki_web_deploy
     env_file:
     - .env
+    environment:
+      SPLENT_STORAGE_DIR: ${SPLENT_STORAGE_DIR:-/workspace/isia_wiki/storage}
     ports:
     - ${SPLENT_WEB_BIND_HOST:-0.0.0.0}:${SPLENT_WEB_PORT:-5859}:5000
     volumes:
+    - isia_wiki_web_deploy_storage:${SPLENT_STORAGE_DIR:-/workspace/isia_wiki/storage}
     - isia_wiki_web_deploy_uploads:/workspace/isia_wiki/src/isia_wiki/static/uploads
     - isia_wiki_web_deploy_protected_uploads:${PROTECTED_UPLOADS_DIR:-/workspace/isia_wiki/protected_uploads}
     - isia_wiki_web_deploy_archive:${ARCHIVE_DIR:-/workspace/isia_wiki/archive}
@@ -113,6 +116,7 @@ services:
     pull_policy: build
 volumes:
   isia_wiki_db_deploy_data: null
+  isia_wiki_web_deploy_storage: null
   isia_wiki_web_deploy_uploads: null
   isia_wiki_web_deploy_protected_uploads: null
   isia_wiki_web_deploy_archive: null
