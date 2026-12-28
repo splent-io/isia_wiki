@@ -2,17 +2,46 @@
   "format": 1,
   "features": {
     "splent_feature_session_filesystem": {
-      "entry": "splent_io/splent_feature_session_filesystem@v1.2.0",
+      "entry": "splent_io/splent_feature_session_filesystem@v1.3.1",
       "extensible": {
         "services": [],
         "templates": [],
         "models": [],
         "hooks": [],
         "routes": true
+      },
+      "config_schema": {
+        "SESSION_FILE_DIR": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "/tmp/flask_sessions",
+          "help": "Where session files are written. A path on a volume keeps sessions across a recreated container."
+        },
+        "SESSION_FILE_THRESHOLD": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 100000,
+          "min": 0,
+          "help": "Sessions kept before the ones closest to expiry are evicted, 0 for no limit."
+        },
+        "SESSION_FILE_ANONYMOUS_LIFETIME": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 86400,
+          "min": 0,
+          "help": "Seconds a session nobody signed in to is kept, 0 for the same as a member's."
+        },
+        "SESSION_FILE_CLEANUP_INTERVAL": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 3600,
+          "min": 0,
+          "help": "Least seconds between two sweeps for expired sessions, 0 to sweep only when the store is full."
+        }
       }
     },
     "splent_feature_elasticsearch": {
-      "entry": "splent_io/splent_feature_elasticsearch@v0.1.1",
+      "entry": "splent_io/splent_feature_elasticsearch@v0.3.2",
       "extensible": {
         "services": [
           "ElasticsearchService"
@@ -20,11 +49,48 @@
         "templates": [],
         "models": [],
         "hooks": [],
-        "routes": false
+        "routes": true
+      },
+      "config_schema": {
+        "ELASTICSEARCH_URL": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "http://localhost:9200",
+          "pattern": "https?://.+",
+          "help": "The search node. The feature's docker/.env points it at its own service."
+        },
+        "ELASTICSEARCH_ENABLED": {
+          "type": "bool",
+          "bind": "deploy",
+          "default": true,
+          "help": "Kill switch. Off, every operation degrades at once without opening a connection."
+        },
+        "ELASTICSEARCH_INDEX_PREFIX": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "__PRODUCT__",
+          "help": "The namespace of this product's indices on the node. Empty or __PRODUCT__ is the running product's name."
+        },
+        "ELASTICSEARCH_USERNAME": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "elastic",
+          "help": "Who the app signs in as on a node with security on, with ELASTICSEARCH_PASSWORD."
+        },
+        "ELASTICSEARCH_PASSWORD": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The password of ELASTICSEARCH_USERNAME. Empty on a node without security."
+        },
+        "ELASTICSEARCH_API_KEY": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "An API key of a cluster this feature does not run. It wins over the user and the password."
+        }
       }
     },
     "splent_feature_skin_lab": {
-      "entry": "splent_io/splent_feature_skin_lab@v0.3.0",
+      "entry": "splent_io/splent_feature_skin_lab@v0.4.0",
       "extensible": {
         "services": [],
         "templates": [],
@@ -32,11 +98,11 @@
         "hooks": [
           "layout.head.css"
         ],
-        "routes": false
+        "routes": true
       }
     },
     "splent_feature_search": {
-      "entry": "splent_io/splent_feature_search@v0.4.1",
+      "entry": "splent_io/splent_feature_search@v0.5.3",
       "extensible": {
         "services": [
           "SearchService"
@@ -49,11 +115,19 @@
         "hooks": [
           "layout.nav"
         ],
-        "routes": false
+        "routes": true
+      },
+      "config_schema": {
+        "SEARCH_PAGE": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether the feature serves its own search page and box. Off when another feature draws the search, as explore does in a hub."
+        }
       }
     },
     "splent_feature_media": {
-      "entry": "splent_io/splent_feature_media@v0.9.1",
+      "entry": "splent_io/splent_feature_media@v0.14.1",
       "extensible": {
         "services": [
           "MediaService"
@@ -62,8 +136,7 @@
           "media/admin.html",
           "media/admin_detail.html",
           "media/gallery.html",
-          "media/hooks/home_section.html",
-          "media/index.html"
+          "media/hooks/home_section.html"
         ],
         "models": [
           "MediaItem"
@@ -73,10 +146,82 @@
           "layout.authenticated_sidebar"
         ],
         "routes": true
+      },
+      "config_schema": {
+        "MEDIA_PUBLIC_GALLERY": {
+          "type": "bool",
+          "bind": "runtime",
+          "default": true,
+          "label": "Public gallery",
+          "help": "The gallery page at /media, browsable by anyone. Off answers 404 so visitors cannot enumerate the library."
+        },
+        "MEDIA_NAV_LABEL": {
+          "type": "text",
+          "bind": "derivation",
+          "default": "",
+          "help": "Main-nav label for the gallery page. Empty keeps it out of the nav."
+        },
+        "MEDIA_HOME_COUNT": {
+          "type": "int",
+          "bind": "runtime",
+          "default": 0,
+          "min": 0,
+          "label": "Photos on the homepage",
+          "help": "How many of the latest public photos the homepage shows. Zero hides the section."
+        },
+        "MEDIA_GALLERY_VIEW": {
+          "type": "enum",
+          "bind": "runtime",
+          "default": "grid",
+          "label": "Default gallery view",
+          "choices": [
+            "grid",
+            "mosaic"
+          ]
+        },
+        "MEDIA_GALLERY_PAGE_SIZE": {
+          "type": "int",
+          "bind": "runtime",
+          "default": 48,
+          "min": 1,
+          "label": "Photos per scroll page"
+        },
+        "MEDIA_SLIDESHOW_SECONDS": {
+          "type": "int",
+          "bind": "runtime",
+          "default": 4,
+          "min": 1,
+          "label": "Slideshow interval (seconds)"
+        },
+        "MEDIA_UPLOAD_IN_GALLERY": {
+          "type": "bool",
+          "bind": "runtime",
+          "default": true,
+          "label": "New uploads go to the gallery"
+        },
+        "MEDIA_MAX_UPLOAD_SIZE": {
+          "type": "size",
+          "bind": "deploy",
+          "default": 104857600,
+          "help": "Largest file the library accepts, as 100M, 1G or a number of bytes. 0 means no limit."
+        },
+        "PROTECTED_UPLOADS_DIR": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "help": "Where files that are not public live. Empty means the framework's default."
+        },
+        "PROTECTED_FILES_ACCEL_PREFIX": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "pattern": "/.+",
+          "help": "Internal nginx prefix for X-Accel-Redirect. Empty streams the file through Python."
+        }
       }
     },
     "splent_feature_autodeploy": {
-      "entry": "splent_io/splent_feature_autodeploy@v0.1.2",
+      "entry": "splent_io/splent_feature_autodeploy@v0.5.1",
       "extensible": {
         "services": [
           "AutodeployService"
@@ -90,6 +235,40 @@
           "layout.authenticated_sidebar"
         ],
         "routes": true
+      },
+      "config_schema": {
+        "AUTODEPLOY_URL": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "http://__PRODUCT___autodeploy:8080",
+          "pattern": "https?://.+",
+          "help": "Where the web side finds the agent's API, on the product network."
+        },
+        "AUTODEPLOY_SECRET": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "Shared by the web container and the agent; every API call carries it."
+        },
+        "AUTODEPLOY_IMAGE": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "help": "The registry image the agent follows, shown while it cannot be reached. Empty means SPLENT_IMAGE."
+        },
+        "AUTODEPLOY_WINDOW": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "pattern": "\\s*[0-9]{1,2}:[0-9]{2}\\s*-\\s*[0-9]{1,2}:[0-9]{2}\\s*",
+          "help": "Daily UTC span in which a deploy may start, like 02:00-05:00. Empty means any time."
+        },
+        "AUTODEPLOY_INTERVAL": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 300,
+          "min": 30,
+          "help": "Seconds between two looks at the registry."
+        }
       }
     },
     "splent_feature_courses": {
@@ -131,15 +310,14 @@
       }
     },
     "splent_feature_settings": {
-      "entry": "splent_io/splent_feature_settings@v0.4.3",
+      "entry": "splent_io/splent_feature_settings@v0.7.0",
       "extensible": {
         "services": [
           "SettingsService"
         ],
         "templates": [
           "settings/admin/feature.html",
-          "settings/admin/index.html",
-          "settings/index.html"
+          "settings/admin/index.html"
         ],
         "models": [
           "Setting"
@@ -151,7 +329,7 @@
       }
     },
     "splent_feature_theme": {
-      "entry": "splent_io/splent_feature_theme@v0.13.3",
+      "entry": "splent_io/splent_feature_theme@v0.17.2",
       "extensible": {
         "services": [],
         "templates": [
@@ -161,8 +339,7 @@
           "errors/500.html",
           "public_base.html",
           "theme/admin/appearance.html",
-          "theme/admin/menus.html",
-          "theme/index.html"
+          "theme/admin/menus.html"
         ],
         "models": [],
         "hooks": [
@@ -176,19 +353,83 @@
           "layout.scripts"
         ],
         "routes": true
+      },
+      "config_schema": {
+        "SITE_NAME": {
+          "type": "str",
+          "bind": "runtime",
+          "default": "",
+          "label": "Site name",
+          "help": "What the site calls itself in its header, the browser tab and the footer. Empty falls back to the package name."
+        },
+        "SITE_TAGLINE": {
+          "type": "str",
+          "bind": "runtime",
+          "default": "",
+          "label": "Tagline",
+          "help": "The line under the site's name."
+        },
+        "SITE_BRAND_MODE": {
+          "type": "enum",
+          "bind": "runtime",
+          "default": "both",
+          "label": "Header brand",
+          "choices": [
+            "both",
+            "logo",
+            "text"
+          ]
+        },
+        "SITE_LOGO_SIZE": {
+          "type": "int",
+          "bind": "runtime",
+          "default": 40,
+          "min": 16,
+          "max": 200,
+          "label": "Logo height (px)"
+        },
+        "SITE_LOGO": {
+          "type": "str",
+          "bind": "runtime",
+          "default": "",
+          "label": "Logo",
+          "help": "A path inside the product's static folder, like media/logos/logo.svg. Empty draws no logo."
+        },
+        "THEME_TOKENS": {
+          "type": "map",
+          "bind": "derivation",
+          "default": {},
+          "help": "The palette and fonts over the theme's defaults, token name to CSS value. A token the theme does not have stops the boot."
+        },
+        "SITE_BREADCRUMBS": {
+          "type": "enum",
+          "bind": "runtime",
+          "default": "deep",
+          "label": "Breadcrumbs",
+          "choices": [
+            "deep",
+            "all",
+            "off"
+          ]
+        }
       }
     },
     "splent_feature_auth": {
-      "entry": "splent_io/splent_feature_auth@v1.19.4",
+      "entry": "splent_io/splent_feature_auth@v1.28.2",
       "extensible": {
         "services": [
-          "AuthenticationService"
+          "AuthenticationService",
+          "OneTimeTokenService"
         ],
         "templates": [
           "auth/admin/user_form.html",
           "auth/admin/users.html",
+          "auth/confirm_email.html",
+          "auth/delete_account.html",
           "auth/login_form.html",
+          "auth/logout.html",
           "auth/my_account.html",
+          "auth/reauthenticate.html",
           "hooks/anonymous_sidebar_items.html",
           "hooks/authenticated_sidebar_items.html",
           "hooks/footer_login.html",
@@ -199,12 +440,16 @@
           "hooks/users_sidebar_item.html"
         ],
         "models": [
+          "AuthToken",
           "ThrottleFailure",
           "User"
         ],
         "hooks": [
           "admin.bar.context",
+          "auth.login.error_hint",
           "auth.login.form_footer",
+          "auth.login.providers",
+          "auth.reauthenticate.methods",
           "layout.anonymous_sidebar",
           "layout.authenticated_sidebar",
           "layout.footer",
@@ -214,10 +459,150 @@
           "layout.scripts"
         ],
         "routes": true
+      },
+      "config_schema": {
+        "AUTH_NAV_LOGIN": {
+          "type": "bool",
+          "bind": "runtime",
+          "default": true,
+          "label": "Log in link in the header",
+          "help": "The way in at the far right of the public nav. Off suits a site where staff reach the panel by typing the URL."
+        },
+        "AUTH_FOOTER_LOGIN": {
+          "type": "bool",
+          "bind": "runtime",
+          "default": false,
+          "label": "Log in link in the footer",
+          "help": "A quiet way in from the footer, for sites that keep it out of the nav."
+        },
+        "AUTH_LOGIN_LAYOUT": {
+          "type": "template",
+          "bind": "derivation",
+          "default": "",
+          "help": "The shell the sign-in page renders in. Empty means the application shell."
+        },
+        "AUTH_MIGRATION_LEGACY_ROLE": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "pattern": "admin|staff|user",
+          "help": "The role the migration that introduced roles gives every existing account."
+        },
+        "AUTH_MIGRATION_INACTIVE_ACCOUNTS": {
+          "type": "str",
+          "bind": "deploy",
+          "default": "",
+          "pattern": "pending|disabled",
+          "help": "What the migration that split active reads an inactive account as: pending (waiting for its link) or disabled. Empty lets it decide."
+        },
+        "AUTH_LANDING_ENDPOINT": {
+          "type": "endpoint",
+          "bind": "derivation",
+          "default": "public.index",
+          "help": "Where logging in and out sends a reader who asked for no page. An endpoint the product does not have sends them to /."
+        },
+        "AUTH_LOGIN_MAX_ATTEMPTS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 10,
+          "min": 0,
+          "help": "Failed logins allowed from one address against one account in a window. 0 turns the check off."
+        },
+        "AUTH_LOGIN_MAX_ACCOUNT_ATTEMPTS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 50,
+          "min": 0,
+          "help": "Failed logins allowed against one account from every address together. 0 turns the check off."
+        },
+        "AUTH_LOGIN_MAX_ADDRESS_ATTEMPTS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 200,
+          "min": 0,
+          "help": "Failed logins allowed from one address against every account together. 0 turns the check off."
+        },
+        "AUTH_LOGIN_WINDOW_SECONDS": {
+          "type": "int",
+          "bind": "deploy",
+          "default": 900,
+          "min": 1,
+          "help": "The window the three budgets are counted over, in seconds."
+        },
+        "AUTH_PASSWORD_MIN_LENGTH": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 8,
+          "min": 8,
+          "max": 128,
+          "help": "The shortest password accepted when one is set: sign-up, reset, My account and the accounts screen."
+        },
+        "AUTH_PASSWORD_CONFIRM": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": false,
+          "help": "Whether the forms that follow the policy ask for a new password twice."
+        },
+        "AUTH_PASSWORD_BREACH_CHECK": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": false,
+          "help": "Whether a password found in a known data breach is refused, asking Have I Been Pwned's range API."
+        },
+        "AUTH_PASSWORD_BREACH_URL": {
+          "type": "url",
+          "bind": "deploy",
+          "default": "https://api.pwnedpasswords.com/range/",
+          "pattern": "https?://.+",
+          "help": "The range API the breach check asks."
+        },
+        "AUTH_PASSWORD_BREACH_TIMEOUT": {
+          "type": "float",
+          "bind": "deploy",
+          "default": 3.0,
+          "min": 0.1,
+          "help": "Seconds the breach check waits before letting the password through."
+        },
+        "AUTH_REAUTH_SECONDS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 900,
+          "min": 1,
+          "help": "Seconds a sign-in counts as recent for what asks for one."
+        },
+        "AUTH_REMEMBER_DAYS": {
+          "type": "int",
+          "bind": "derivation",
+          "default": 30,
+          "min": 0,
+          "help": "Days a Remember me cookie keeps a browser signed in. 0 takes the box off the login form."
+        },
+        "AUTH_LOGOUT_GET": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether a plain GET of /logout still signs out. auth 2.0 turns it off."
+        },
+        "AUTH_SELF_DELETION": {
+          "type": "bool",
+          "bind": "derivation",
+          "default": true,
+          "help": "Whether a person may delete their own account from My account."
+        },
+        "AUTH_REQUIRE_VERIFIED_EMAIL": {
+          "type": "bool",
+          "bind": "derivation",
+          "help": "Whether an account whose address nobody confirmed is kept out of sign-in. Unset: only when a feature that confirms addresses is installed."
+        },
+        "AUTH_NEW_USER_PASSWORD": {
+          "type": "secret",
+          "bind": "deploy",
+          "help": "The password feature:auth create-user gives the new account when --password is left out, read when the command runs."
+        }
       }
     },
     "splent_feature_admin": {
-      "entry": "splent_io/splent_feature_admin@v1.6.1",
+      "entry": "splent_io/splent_feature_admin@v1.10.4",
       "extensible": {
         "services": [
           "AdminService"
@@ -231,6 +616,8 @@
         ],
         "models": [],
         "hooks": [
+          "admin.bar.context",
+          "admin.dashboard.cards",
           "layout.authenticated_sidebar",
           "layout.body_start",
           "layout.head.css"
