@@ -127,7 +127,7 @@
       }
     },
     "splent_feature_media": {
-      "entry": "splent_io/splent_feature_media@v0.14.1",
+      "entry": "splent_io/splent_feature_media@v0.16.0",
       "extensible": {
         "services": [
           "MediaService"
@@ -221,7 +221,7 @@
       }
     },
     "splent_feature_autodeploy": {
-      "entry": "splent_io/splent_feature_autodeploy@v0.5.1",
+      "entry": "splent_io/splent_feature_autodeploy@v0.6.0",
       "extensible": {
         "services": [
           "AutodeployService"
@@ -310,7 +310,7 @@
       }
     },
     "splent_feature_settings": {
-      "entry": "splent_io/splent_feature_settings@v0.7.0",
+      "entry": "splent_io/splent_feature_settings@v0.9.0",
       "extensible": {
         "services": [
           "SettingsService"
@@ -329,7 +329,7 @@
       }
     },
     "splent_feature_theme": {
-      "entry": "splent_io/splent_feature_theme@v0.17.2",
+      "entry": "splent_io/splent_feature_theme@v0.18.0",
       "extensible": {
         "services": [],
         "templates": [
@@ -415,7 +415,7 @@
       }
     },
     "splent_feature_auth": {
-      "entry": "splent_io/splent_feature_auth@v1.28.2",
+      "entry": "splent_io/splent_feature_auth@v1.30.0",
       "extensible": {
         "services": [
           "AuthenticationService",
@@ -602,7 +602,7 @@
       }
     },
     "splent_feature_admin": {
-      "entry": "splent_io/splent_feature_admin@v1.10.4",
+      "entry": "splent_io/splent_feature_admin@v1.11.0",
       "extensible": {
         "services": [
           "AdminService"
