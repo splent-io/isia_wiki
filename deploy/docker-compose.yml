@@ -10,7 +10,7 @@ x-required:
     set it in .env}
 services:
   isia_wiki_web_deploy:
-    image: ${SPLENT_IMAGE:-git.splent.io/splent-io/isia_wiki:stable}
+    image: ${SPLENT_IMAGE:-isia_wiki:0.5.0}
     container_name: isia_wiki_web_deploy
     env_file:
     - .env
@@ -44,6 +44,11 @@ services:
       timeout: 5s
       retries: 3
       start_period: 180s
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.isia_wiki.prod
+      args:
+        SPLENT_FORGE_HOST: git.splent.io
   isia_wiki_db_deploy:
     image: mariadb:11.4.13@sha256:d1891ede5a559f1086f55053bb8cc1569b0298338c4d72d71725a7f74f6ba620
     container_name: isia_wiki_db_deploy

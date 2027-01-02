@@ -1,9 +1,0 @@
-services:
-  isia_wiki_web_deploy:
-    image: isia_wiki:0.5.0
-    build:
-      context: ..
-      dockerfile: docker/Dockerfile.isia_wiki.prod
-      args:
-        SPLENT_FORGE_HOST: git.splent.io
-    pull_policy: build

@@ -127,7 +127,7 @@
       }
     },
     "splent_feature_media": {
-      "entry": "splent_io/splent_feature_media@v0.17.1",
+      "entry": "splent_io/splent_feature_media@v0.19.0",
       "extensible": {
         "services": [
           "MediaService"
@@ -203,7 +203,9 @@
           "type": "size",
           "bind": "deploy",
           "default": 104857600,
-          "help": "Largest file the library accepts, as 100M, 1G or a number of bytes. 0 means no limit."
+          "help": "Largest file the library accepts, as 100M, 1G or a number of bytes. 0 means no limit.",
+          "uvl": true,
+          "front": "request_size"
         },
         "PROTECTED_UPLOADS_DIR": {
           "type": "str",
@@ -415,7 +417,7 @@
       }
     },
     "splent_feature_auth": {
-      "entry": "splent_io/splent_feature_auth@v1.30.2",
+      "entry": "splent_io/splent_feature_auth@v1.31.0",
       "extensible": {
         "services": [
           "AuthenticationService",
